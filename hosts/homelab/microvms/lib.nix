@@ -927,9 +927,8 @@ let
         };
       };
 
-      # Keep sshd available for systemd-ssh-generator without exposing
-      # a TCP listener from the guest network.
-      boot.kernelParams = [ "systemd.ssh_listen=vsock::22" ];
+      # systemd-ssh-generator listens on vsock::22 by itself in VMs; an explicit
+      # systemd.ssh_listen=vsock::22 now collides with it.
       boot.kernelPackages = pkgs.linuxPackages_latest;
 
       microvm =

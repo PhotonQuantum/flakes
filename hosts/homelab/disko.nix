@@ -39,7 +39,7 @@ in
 
           root = {
             name = "root";
-            end = "101GiB";
+            end = "-0";
             content = {
               type = "btrfs";
               extraArgs = [ "-f" ];
@@ -62,11 +62,6 @@ in
               };
             };
           };
-
-          srv = {
-            name = "srv";
-            end = "-0";
-          };
         };
       };
     };
@@ -86,7 +81,6 @@ in
                 "-f"
                 "-d raid0"
                 "-m raid1"
-                "/dev/disk/by-partlabel/disk-main-srv"
                 "/dev/disk/by-partlabel/disk-additional-srv"
               ];
               mountpoint = "/srv";

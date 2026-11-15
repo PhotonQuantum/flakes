@@ -38,6 +38,7 @@ in
   virtualisation.docker = {
     autoPrune = {
       enable = true;
+      dates = "hourly";
       flags = [ "--all" ];
     };
     daemon.settings = {

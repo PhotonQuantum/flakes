@@ -1,7 +1,6 @@
 { inputs, ... }:
 let
   secrets = import ../../../secrets/homelab.nix;
-  qemuPkgs = import inputs.nixpkgs-qemu { system = "x86_64-linux"; };
 in
 {
   volumePath = "/srv/microvms";
@@ -595,7 +594,7 @@ in
       beszel.agent.enable = true;
 
       dataVolume = {
-        sizeMiB = 16384;
+        sizeMiB = 24576;
         mountPoint = "/var/lib/home-assistant";
         fsType = "ext4";
         label = "ha-data";
@@ -624,10 +623,6 @@ in
             path = "vendorid=${secrets.usbDevices.homeAssistantThreadRadio.vendorId},productid=${secrets.usbDevices.homeAssistantThreadRadio.productId}";
           }
         ];
-        # USB devices make microvm.nix build qemu with libusb, which is never cached.
-        # Pinned to reproduce 9lc3l0ax...-qemu-host-cpu-only-for-vm-tests-11.0.2 already on homelab.
-        vmHostPackages = qemuPkgs;
-        qemu.package = qemuPkgs.qemu_kvm.override { nixosTestRunner = true; };
       };
 
       tailscale = {

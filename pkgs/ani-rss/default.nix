@@ -2,7 +2,7 @@
   lib,
   stdenvNoCC,
   makeWrapper,
-  jre_headless,
+  jdk25_headless,
   generated,
 }:
 stdenvNoCC.mkDerivation rec {
@@ -18,9 +18,9 @@ stdenvNoCC.mkDerivation rec {
     mkdir -p $out/bin $out/share/ani-rss
     install -Dm644 $src $out/share/ani-rss/ani-rss.jar
 
-    makeWrapper ${jre_headless}/bin/java $out/bin/ani-rss \
+    makeWrapper ${jdk25_headless}/bin/java $out/bin/ani-rss \
       --add-flags "-Xms60m" \
-      --add-flags "-Xmx1g" \
+      --add-flags "-Xmx512m" \
       --add-flags "-Xss256k" \
       --add-flags "-Dfile.encoding=UTF-8" \
       --add-flags "-Xgcpolicy:gencon" \

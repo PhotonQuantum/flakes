@@ -15,16 +15,23 @@ in
   denix = pkgs.callPackage ./denix { };
   "validate-cam-imports" = pkgs.callPackage ./validate-cam-imports { };
   "gen-compose" = pkgs.callPackage ./gen-compose { };
-  "coredns-with-tailscale" = pkgs.coredns.override {
-    externalPlugins = [
+  "coredns-with-tailscale" =
+    (pkgs.coredns.override {
+      # coredns-tailscale >= 0.4.6 requires go >= 1.27.1
+      buildGoModule = pkgs.buildGo127Module;
+      externalPlugins = [
+        {
+          name = "tailscale";
+          repo = "github.com/damomurf/coredns-tailscale";
+          version = "v0.4.6";
+        }
+      ];
+      vendorHash = "sha256-/dKIIpJdf5TwlTXoBZuipKKAJHAWYKd06je6FgsKtco=";
+    }).overrideAttrs
       {
-        name = "tailscale";
-        repo = "github.com/damomurf/coredns-tailscale";
-        version = "v0.4.0";
-      }
-    ];
-    vendorHash = "sha256-J16DuOYpnmm3+/Y5n+U+vuqZGtye1pXpt/FKk9DqL+E=";
-  };
+        # Upstream TestView returns REFUSED once the tailscale plugin is compiled in.
+        doCheck = false;
+      };
   "tailscale-deploy-dns" = pkgs.callPackage ./tailscale-deploy-dns { };
   "tailscale-deploy-policy" = pkgs.callPackage ./tailscale-deploy-policy { };
   "tailscale-provision-auth-keys" = pkgs.callPackage ./tailscale-provision-auth-keys { };

@@ -66,7 +66,7 @@ in
       ../../hosts/homelab/system.nix
     ];
     nixosDeploy = {
-      targetHost = "lightquantum-homelab.local";
+      targetHost = "lightquantum-homelab";
       targetUser = "lightquantum";
       buildOnTarget = true;
     };

@@ -40,6 +40,7 @@ _: {
     "autoconf"
     "borgbackup-fuse"
     "cmake"
+    "diff-pdf"
     "dlib"
     "ffmpegthumbnailer"
     "ghcup"
@@ -62,12 +63,15 @@ _: {
     "textidote"
     "tmexclude"
     "uv"
+    "xcodegen"
   ];
   homebrew.casks = [
     "1password-cli"
     "1password"
     "adguard"
     "adobe-acrobat-reader"
+    "antigravity"
+    "antigravity-cli"
     "apache-directory-studio"
     "background-music"
     "backuploupe"

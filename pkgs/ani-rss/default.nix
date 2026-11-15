@@ -18,9 +18,11 @@ stdenvNoCC.mkDerivation rec {
     mkdir -p $out/bin $out/share/ani-rss
     install -Dm644 $src $out/share/ani-rss/ani-rss.jar
 
+    # Live heap is ~25M; the rest of the 1G VM's budget goes to ~160M of non-heap.
     makeWrapper ${jdk25_headless}/bin/java $out/bin/ani-rss \
+      --set MALLOC_ARENA_MAX 2 \
       --add-flags "-Xms60m" \
-      --add-flags "-Xmx512m" \
+      --add-flags "-Xmx256m" \
       --add-flags "-Xss256k" \
       --add-flags "-Dfile.encoding=UTF-8" \
       --add-flags "-Xgcpolicy:gencon" \

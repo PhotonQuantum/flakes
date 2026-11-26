@@ -98,4 +98,8 @@ in
     enable = true;
     memoryPercent = 50;
   };
+
+  # Tailscale SSH was briefly enabled here and RunSSH persists in tailscaled's
+  # prefs; it would bypass sshd's per-key restrictions.
+  services.tailscale.extraSetFlags = [ "--ssh=false" ];
 }

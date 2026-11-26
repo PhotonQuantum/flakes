@@ -218,6 +218,26 @@
       finalImageName = "ghcr.io/matter-js/matterjs-server";
     };
   };
+  rift = {
+    pname = "rift";
+    version = "0.8.3";
+    src = fetchurl {
+      url = "https://github.com/acsandmann/rift/releases/download/v0.8.3/rift-app-universal-macos-0.8.3.tar.gz";
+      sha256 = "sha256-iyyFJpR/xetw95D7By5ccl4AwgfW9yZvWE9KVFXIJyo=";
+    };
+  };
+  riftlua = {
+    pname = "riftlua";
+    version = "c5c087daf5da63e9b29e6c448ccabe364b7e13af";
+    src = fetchFromGitHub {
+      owner = "acsandmann";
+      repo = "rift.lua";
+      rev = "c5c087daf5da63e9b29e6c448ccabe364b7e13af";
+      fetchSubmodules = false;
+      sha256 = "sha256-QFO3ed2zlmwSVfdvXxnxn80CNWiclOXW6V8OzgmogF4=";
+    };
+    date = "2026-09-06";
+  };
   sbarlua = {
     pname = "sbarlua";
     version = "dba9cc421b868c918d5c23c408544a28aadf2f2f";

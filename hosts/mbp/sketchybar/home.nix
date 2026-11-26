@@ -11,7 +11,7 @@
     text = ''
       #!/usr/bin/env ${pkgs.sbarlua}/bin/lua
 
-      package.cpath = package.cpath .. ";${pkgs.sbarlua}/lib/?.so"
+      package.cpath = package.cpath .. ";${pkgs.sbarlua}/lib/?.so;${pkgs.rift-lua}/lib/?.so"
 
       -- Load the sketchybar-package and prepare the helper binaries
       require("helpers")

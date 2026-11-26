@@ -361,6 +361,42 @@
         },
         "version": "1.6.0"
     },
+    "rift": {
+        "cargoLock": null,
+        "date": null,
+        "extract": null,
+        "name": "rift",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "name": null,
+            "sha256": "sha256-iyyFJpR/xetw95D7By5ccl4AwgfW9yZvWE9KVFXIJyo=",
+            "type": "url",
+            "url": "https://github.com/acsandmann/rift/releases/download/v0.8.3/rift-app-universal-macos-0.8.3.tar.gz"
+        },
+        "version": "0.8.3"
+    },
+    "riftlua": {
+        "cargoLock": null,
+        "date": "2026-09-06",
+        "extract": null,
+        "name": "riftlua",
+        "passthru": null,
+        "pinned": false,
+        "src": {
+            "deepClone": false,
+            "fetchSubmodules": false,
+            "leaveDotGit": false,
+            "name": null,
+            "owner": "acsandmann",
+            "repo": "rift.lua",
+            "rev": "c5c087daf5da63e9b29e6c448ccabe364b7e13af",
+            "sha256": "sha256-QFO3ed2zlmwSVfdvXxnxn80CNWiclOXW6V8OzgmogF4=",
+            "sparseCheckout": [],
+            "type": "github"
+        },
+        "version": "c5c087daf5da63e9b29e6c448ccabe364b7e13af"
+    },
     "sbarlua": {
         "cargoLock": null,
         "date": "2026-03-06",

@@ -11,7 +11,7 @@
     ../../profiles/home/capabilities/graphics.nix
     ../../profiles/home/capabilities/development.nix
     ../../secrets/ssh.nix
-    ./aerospace/home.nix
+    ./rift/home.nix
     ./sketchybar/home.nix
   ];
 
@@ -39,22 +39,9 @@
 
   home.Xcompose = import ./Xcompose.nix;
 
-  home.file.".cargo/config.toml".source =
-    with pkgs;
-    let
-      format = pkgs.formats.toml { };
-    in
-    (format.generate "config" {
-      build.rustc-wrapper = lib.getExe sccache;
-      target.x86_64-apple-darwin.rustflags = [
-        "-C"
-        "link-arg=-fuse-ld=${lib.getExe' zld "zld"}"
-      ];
-      target.aarch64-apple-darwin.rustflags = [
-        "-C"
-        "link-arg=-fuse-ld=${lib.getExe' zld "zld"}"
-      ];
-    });
+  home.file.".cargo/config.toml".source = (pkgs.formats.toml { }).generate "config" {
+    build.rustc-wrapper = lib.getExe pkgs.sccache;
+  };
 
   home.file.".phoenix.js".source = ./phoenix.js;
   home.file."Library/Application Support/Google/Chrome/NativeMessagingHosts/gpgmejson.json".source =

@@ -59,6 +59,15 @@ fetch.github = "oh-my-fish/plugin-brew"
 src.git = "https://github.com/FelixKratz/SbarLua"
 fetch.github = "FelixKratz/SbarLua"
 
+[rift]
+src.github = "acsandmann/rift"
+src.prefix = "v"
+fetch.url = "https://github.com/acsandmann/rift/releases/download/v$ver/rift-app-universal-macos-$ver.tar.gz"
+
+[riftlua]
+src.git = "https://github.com/acsandmann/rift.lua"
+fetch.github = "acsandmann/rift.lua"
+
 [yazi_flavors]
 src.git = "https://github.com/PhotonQuantum/flavors"
 fetch.github = "PhotonQuantum/flavors"

@@ -1,11 +1,10 @@
 local colors = require("colors")
 local settings = require("settings")
 local app_icons = require("helpers.app_icons")
+local rift = require("helpers.rift_client")
 
-local query_workspaces =
-  "aerospace list-workspaces --all --format '%{workspace}%{workspace-is-focused}%{workspace-is-visible}%{monitor-appkit-nsscreen-screens-id}' --json"
-local query_windows =
-  "aerospace list-windows --all --format '%{workspace}%{app-name}' --json"
+-- Triggered by rift's run_on_start whenever the WM (re)starts.
+sbar.add("event", "rift_ready")
 
 local root = sbar.add("item", {
   icon = { drawing = false },
@@ -20,235 +19,222 @@ local root = sbar.add("item", {
   padding_right = 0,
 })
 
+-- Workspace name -> { index, display_uuid, active, apps }, in rift's catalog order.
+local order = {}
 local workspaces = {}
-local refresh_running = false
-local refresh_queued = false
-local refresh_seq = 0
-local active_refresh_seq = 0
-local snapshot = {
-  focused_workspace = nil,
-  visible_by_workspace = {},
-  display_by_workspace = {},
-  apps_by_workspace = {},
-}
+local focused = nil
+-- Display UUID -> sketchybar arrangement id.
+local arrangement = {}
 
-local function trim(value)
-  if value == nil then
-    return ""
-  end
-  return tostring(value):match("^%s*(.-)%s*$")
-end
+local items = {}
+local rendered = {}
 
-local function icon_line_for_apps(apps)
+local function icon_line(apps)
   if #apps == 0 then
     return " —"
   end
-
   local icons = {}
-  for _, app in ipairs(apps) do
-    icons[#icons + 1] = app_icons[app] or app_icons["Default"]
+  for i, app in ipairs(apps) do
+    icons[i] = app_icons[app] or app_icons["Default"]
   end
-
   return " " .. table.concat(icons, " ")
 end
 
-local function render_workspace(workspace_index)
-  local workspace = workspaces[workspace_index]
-  if workspace == nil then
+local function render(name)
+  local ws = workspaces[name]
+  local item = items[name]
+  if not ws or not item then
     return
   end
 
-  local apps = snapshot.apps_by_workspace[workspace_index] or {}
-  local display_id = snapshot.display_by_workspace[workspace_index]
-  local is_visible = snapshot.visible_by_workspace[workspace_index] ~= nil
-  local is_focused = snapshot.focused_workspace == workspace_index
-  local has_apps = #apps > 0
-  local show_placeholder = not has_apps and (is_visible or is_focused)
-  local show_content = has_apps or show_placeholder
+  local display = ws.display_uuid and arrangement[ws.display_uuid]
+  local is_focused = focused == name
+  local show = display ~= nil and (#ws.apps > 0 or ws.active or is_focused)
+  local label = icon_line(ws.apps)
 
-  workspace:set({
-    display = display_id,
-    icon = {
-      drawing = show_content,
-      highlight = is_focused,
-    },
-    label = {
-      drawing = show_content,
-      highlight = is_focused,
-      string = icon_line_for_apps(apps),
-      font = "sketchybar-app-font:Regular:16.0",
-      y_offset = -1,
-    },
-    background = {
-      drawing = is_visible,
-    },
-    padding_left = show_content and 1 or 0,
-    padding_right = show_content and 1 or 0,
+  local key = table.concat({
+    tostring(display),
+    tostring(show),
+    tostring(ws.active),
+    tostring(is_focused),
+    label,
+  }, "\0")
+  if rendered[name] == key then
+    return
+  end
+  rendered[name] = key
+
+  item:set({
+    display = display or "active",
+    drawing = display ~= nil,
+    icon = { drawing = show, highlight = is_focused },
+    label = { drawing = show, highlight = is_focused, string = label },
+    background = { drawing = ws.active },
+    padding_left = show and 1 or 0,
+    padding_right = show and 1 or 0,
   })
 end
 
-local function render_all_workspaces()
-  for workspace_index, _ in pairs(workspaces) do
-    render_workspace(workspace_index)
+local function render_all()
+  for _, name in ipairs(order) do
+    render(name)
   end
 end
 
-local function set_visible_workspace_for_display(display_id, workspace_index)
-  local changed_workspaces = {}
-
-  if display_id == nil then
-    return changed_workspaces
-  end
-
-  for candidate_workspace, candidate_display_id in pairs(snapshot.visible_by_workspace) do
-    if candidate_display_id == display_id and candidate_workspace ~= workspace_index then
-      snapshot.visible_by_workspace[candidate_workspace] = nil
-      changed_workspaces[#changed_workspaces + 1] = candidate_workspace
+local function create_item(name)
+  local item = sbar.add("item", "workspace." .. name, {
+    icon = {
+      color = colors.with_alpha(colors.white, 0.6),
+      highlight_color = colors.white,
+      drawing = false,
+      font = { family = settings.font.numbers },
+      string = name,
+      padding_left = 10,
+      padding_right = 5,
+    },
+    label = {
+      padding_right = 10,
+      color = colors.with_alpha(colors.white, 0.6),
+      highlight_color = colors.white,
+      font = "sketchybar-app-font:Regular:16.0",
+      y_offset = -1,
+      drawing = false,
+    },
+    padding_right = 0,
+    padding_left = 0,
+    background = {
+      color = colors.bg3,
+      height = 28,
+      drawing = false,
+    },
+    blur_radius = 30,
+  })
+  item:subscribe("mouse.clicked", function()
+    local ws = workspaces[name]
+    if ws then
+      rift.switch_to_workspace(ws.index)
     end
-  end
-
-  if workspace_index ~= nil then
-    snapshot.visible_by_workspace[workspace_index] = display_id
-    changed_workspaces[#changed_workspaces + 1] = workspace_index
-  end
-
-  return changed_workspaces
-end
-
-local function build_snapshot(callback)
-  sbar.exec(query_workspaces, function(workspace_entries)
-    sbar.exec(query_windows, function(workspace_windows)
-      local next_snapshot = {
-        focused_workspace = "",
-        visible_by_workspace = {},
-        display_by_workspace = {},
-        apps_by_workspace = {},
-      }
-
-      for _, entry in ipairs(workspace_entries) do
-        local workspace_index = entry.workspace
-        local display_id = math.floor(entry["monitor-appkit-nsscreen-screens-id"])
-
-        next_snapshot.display_by_workspace[workspace_index] = display_id
-        if entry["workspace-is-visible"] then
-          next_snapshot.visible_by_workspace[workspace_index] = display_id
-        end
-        if entry["workspace-is-focused"] then
-          next_snapshot.focused_workspace = workspace_index
-        end
-      end
-
-      for _, entry in ipairs(workspace_windows) do
-        local workspace_index = entry.workspace
-        local apps = next_snapshot.apps_by_workspace[workspace_index]
-        if apps == nil then
-          apps = {}
-          next_snapshot.apps_by_workspace[workspace_index] = apps
-        end
-        apps[#apps + 1] = entry["app-name"]
-      end
-
-      callback(next_snapshot)
-    end)
   end)
+  return item
 end
 
-local function render_workspaces(workspace_indices)
-  local seen = {}
-  for _, workspace_index in ipairs(workspace_indices) do
-    if workspace_index ~= "" and not seen[workspace_index] then
-      seen[workspace_index] = true
-      render_workspace(workspace_index)
-    end
+-- Recreates the items only when the set or order of workspaces changes.
+local function sync_items(names)
+  local same = #names == #order
+  for i = 1, #names do
+    same = same and names[i] == order[i]
   end
-end
-
-local function refresh_workspaces()
-  refresh_seq = refresh_seq + 1
-
-  if refresh_running then
-    refresh_queued = true
+  if same then
     return
   end
 
-  refresh_running = true
-  active_refresh_seq = refresh_seq
-  build_snapshot(function(next_snapshot)
-    local is_latest_refresh = active_refresh_seq == refresh_seq
-
-    if is_latest_refresh then
-      snapshot = next_snapshot
-      render_all_workspaces()
-    end
-
-    refresh_running = false
-    active_refresh_seq = 0
-    if refresh_queued or not is_latest_refresh then
-      refresh_queued = false
-      refresh_workspaces()
-    end
-  end)
+  for _, name in ipairs(order) do
+    sbar.remove("workspace." .. name)
+  end
+  items, rendered = {}, {}
+  for _, name in ipairs(names) do
+    items[name] = create_item(name)
+  end
+  order = names
 end
 
-local function fast_switch_workspace(env)
-  local next_workspace = trim(env.FOCUSED_WORKSPACE)
-  local prev_workspace = trim(env.PREV_WORKSPACE or snapshot.focused_workspace)
+local function refresh_displays()
+  arrangement = {}
+  for _, display in ipairs(sbar.query("displays") or {}) do
+    arrangement[display.UUID:upper()] = math.floor(display["arrangement-id"])
+  end
+end
 
-  if next_workspace == "" then
-    refresh_workspaces()
+local function refresh()
+  local data = rift.workspaces()
+  if not data then
     return
   end
 
-  local next_display_id = snapshot.display_by_workspace[next_workspace]
-  local changed_workspaces = { prev_workspace, next_workspace }
-  if next_display_id ~= nil then
-    local visibility_changes = set_visible_workspace_for_display(next_display_id, next_workspace)
-    for _, workspace_index in ipairs(visibility_changes) do
-      changed_workspaces[#changed_workspaces + 1] = workspace_index
+  local names = {}
+  local next_workspaces = {}
+  local next_focused = nil
+  for i, ws in ipairs(data) do
+    local apps = {}
+    for j, window in ipairs(ws.windows or {}) do
+      apps[j] = window.app_name
+    end
+    names[i] = ws.name
+    next_workspaces[ws.name] = {
+      index = math.floor(ws.index),
+      display_uuid = ws.display_uuid and ws.display_uuid:upper(),
+      active = ws.is_active,
+      apps = apps,
+    }
+    if ws.is_focused then
+      next_focused = ws.name
     end
   end
 
-  snapshot.focused_workspace = next_workspace
-  render_workspaces(changed_workspaces)
+  sync_items(names)
+  workspaces = next_workspaces
+  focused = next_focused or focused
+  render_all()
 end
 
-sbar.exec(query_workspaces, function(workspace_entries)
-  for _, entry in ipairs(workspace_entries) do
-    local workspace_index = entry.workspace
-
-    workspaces[workspace_index] = sbar.add("item", {
-      icon = {
-        color = colors.with_alpha(colors.white, 0.6),
-        highlight_color = colors.white,
-        drawing = false,
-        font = { family = settings.font.numbers },
-        string = workspace_index,
-        padding_left = 10,
-        padding_right = 5,
-      },
-      label = {
-        padding_right = 10,
-        color = colors.with_alpha(colors.white, 0.6),
-        highlight_color = colors.white,
-        font = "sketchybar-app-font:Regular:16.0",
-        y_offset = -1,
-        drawing = false,
-      },
-      padding_right = 0,
-      padding_left = 0,
-      background = {
-        color = colors.bg3,
-        height = 28,
-        drawing = false,
-      },
-      click_script = "aerospace workspace " .. workspace_index,
-      blur_radius = 30,
-    })
+-- Coalesces bursts of rift events into a single query.
+local refresh_pending = false
+local function schedule_refresh()
+  if refresh_pending then
+    return
   end
+  refresh_pending = true
+  sbar.delay(0.03, function()
+    refresh_pending = false
+    refresh()
+  end)
+end
 
-  refresh_workspaces()
+-- Applies a workspace switch immediately; the follow-up query reconciles the rest.
+local function on_workspace_changed(event)
+  local target = workspaces[event.workspace_name]
+  if target then
+    local display = event.display_uuid and event.display_uuid:upper() or target.display_uuid
+    for _, ws in pairs(workspaces) do
+      if ws.display_uuid == display then
+        ws.active = false
+      end
+    end
+    target.display_uuid = display
+    target.active = true
+    focused = event.workspace_name
+    render_all()
+  end
+  schedule_refresh()
+end
 
-  root:subscribe("aerospace_workspace_change", fast_switch_workspace)
-  root:subscribe("aerospace_focus_change", refresh_workspaces)
-  root:subscribe("display_change", refresh_workspaces)
+local function on_focused_window_changed(event)
+  if workspaces[event.workspace_name] and focused ~= event.workspace_name then
+    focused = event.workspace_name
+    render_all()
+  end
+  schedule_refresh()
+end
+
+rift.subscribe({ "workspace_changed" }, function(env)
+  on_workspace_changed(env.DATA)
 end)
+rift.subscribe({ "focused_window_changed" }, function(env)
+  on_focused_window_changed(env.DATA)
+end)
+rift.subscribe({ "windows_changed", "config_changed" }, schedule_refresh)
+
+root:subscribe("rift_ready", function()
+  if rift.connect() then
+    refresh()
+  end
+end)
+root:subscribe("display_change", function()
+  refresh_displays()
+  rendered = {}
+  schedule_refresh()
+end)
+root:subscribe("system_woke", schedule_refresh)
+
+refresh_displays()
+refresh()

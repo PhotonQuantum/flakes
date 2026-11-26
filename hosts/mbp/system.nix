@@ -3,7 +3,7 @@
 {
   imports = [
     ./brew.nix
-    ./aerospace/config.nix
+    ./rift/config.nix
     ./sketchybar/config.nix
     ../../profiles/system/capabilities/minimal.nix
   ];

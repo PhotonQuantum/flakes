@@ -6,10 +6,5 @@
     ];
   };
 
-  services.sketchybar = {
-    enable = true;
-    extraPackages = [
-      pkgs.aerospace
-    ];
-  };
+  services.sketchybar.enable = true;
 }

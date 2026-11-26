@@ -28,7 +28,6 @@
         };
       };
 
-      aerospaceMarks = inputs'.aerospace-mark.packages.default or null;
       canonicalPkgs = import inputs.nixpkgs {
         inherit system;
         config = {
@@ -45,11 +44,8 @@
           (_final: prev: repoPackages prev)
           (_final: prev: {
             sbarlua = prev.callPackage ../../hosts/mbp/sketchybar/sbarlua.nix { };
-          })
-        ]
-        ++ lib.optionals (aerospaceMarks != null) [
-          (_final: _prev: {
-            aerospace-marks = aerospaceMarks;
+            rift = prev.callPackage ../../hosts/mbp/rift/package.nix { };
+            rift-lua = prev.callPackage ../../hosts/mbp/sketchybar/rift-lua.nix { };
           })
         ];
       };

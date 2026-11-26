@@ -11,7 +11,17 @@ let
       program = "";
     };
 
-    BitTorrent.Session.QueueingSystemEnabled = false;
+    # 374 torrents all announcing at once flooded the home router's NAT table,
+    # dropping new connections LAN-wide.
+    BitTorrent.Session = {
+      QueueingSystemEnabled = true;
+      MaxActiveTorrents = 50;
+      MaxActiveUploads = 45;
+      MaxActiveDownloads = 5;
+      MaxConnections = 300;
+      MaxConnectionsPerTorrent = 50;
+      ConnectionSpeed = 10;
+    };
 
     LegalNotice.Accepted = true;
 

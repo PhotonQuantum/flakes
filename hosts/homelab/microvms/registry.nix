@@ -118,7 +118,7 @@ in
       group = "forgejo";
       vmId = 3;
       module = ./vms/forgejo-runner.nix;
-      mem = 8192;
+      mem = 6144;
       vcpu = 4;
       beszel.agent.enable = true;
 
@@ -227,7 +227,7 @@ in
       group = "isolated";
       vmId = 11;
       module = ./vms/paperless.nix;
-      mem = 4096;
+      mem = 3072;
       vcpu = 4;
       beszel.agent.enable = true;
 
@@ -283,7 +283,7 @@ in
       group = "isolated";
       vmId = 16;
       module = ./vms/hermes.nix;
-      mem = 8192;
+      mem = 4096;
       vcpu = 4;
       beszel.agent.enable = true;
 
@@ -346,7 +346,7 @@ in
         inputs.self.nixosModules.emby
         ./vms/emby.nix
       ];
-      mem = 4096;
+      mem = 2049;
       vcpu = 4;
       beszel.agent.enable = true;
 
@@ -397,7 +397,7 @@ in
       group = "lan";
       vmId = 13;
       module = ./vms/qbittorrent.nix;
-      mem = 4096;
+      mem = 3072;
       vcpu = 2;
       beszel.agent.enable = true;
 
@@ -589,7 +589,7 @@ in
       group = "lan";
       vmId = 18;
       module = ./vms/home-assistant.nix;
-      mem = 4096;
+      mem = 3072;
       vcpu = 2;
       beszel.agent.enable = true;
 

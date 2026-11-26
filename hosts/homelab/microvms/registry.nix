@@ -778,6 +778,44 @@ in
       };
     };
 
+    # Raft Computer in a Debian nspawn container; see vms/raft.nix.
+    raft = {
+      group = "isolated";
+      vmId = 22;
+      module = ./vms/raft.nix;
+      mem = 20480;
+      vcpu = 8;
+      vhost = true;
+      # Free-page reporting hands memory the agents release back to the host.
+      extraOptions.balloon = true;
+      beszel.agent.enable = true;
+
+      dataVolume = {
+        sizeMiB = 98304;
+        mountPoint = "/var/lib/machines";
+        fsType = "ext4";
+        label = "raft-data";
+      };
+
+      backup = {
+        repo = secrets.backupRepos.raft;
+      };
+
+      tailscale = {
+        enable = true;
+        tags = [
+          "tag:homelab-vm"
+          "tag:raft"
+        ];
+        grants = [
+          {
+            from = [ "autogroup:admin" ];
+            ports = [ "tcp:22" ];
+          }
+        ];
+      };
+    };
+
     # Example configuration only (documentation).
     # Uncomment and adapt when you need to run a MicroVM.
     # example-http = {

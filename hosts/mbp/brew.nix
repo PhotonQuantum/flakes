@@ -22,14 +22,6 @@ _: {
       trusted = true;
     }
     {
-      name = "minio/stable";
-      trusted = true;
-    }
-    {
-      name = "mongodb/brew";
-      trusted = true;
-    }
-    {
       name = "photonquantum/tap";
       trusted = true;
     }
@@ -134,7 +126,6 @@ _: {
     "thaw"
     "tunnelblick"
     "typora"
-    "ultimaker-cura"
     "visual-studio-code"
     "vivaldi"
     "vlc"

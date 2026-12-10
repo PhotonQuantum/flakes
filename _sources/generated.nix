@@ -220,10 +220,10 @@
   };
   rift = {
     pname = "rift";
-    version = "0.8.3";
+    version = "0.9.0";
     src = fetchurl {
-      url = "https://github.com/acsandmann/rift/releases/download/v0.8.3/rift-app-universal-macos-0.8.3.tar.gz";
-      sha256 = "sha256-iyyFJpR/xetw95D7By5ccl4AwgfW9yZvWE9KVFXIJyo=";
+      url = "https://github.com/acsandmann/rift/releases/download/v0.9.0/rift-app-universal-macos-0.9.0.tar.gz";
+      sha256 = "sha256-B8ldfU/k3gH8WuoS40Yh7G4LipcRyODWgM3aSrdIWHo=";
     };
   };
   riftlua = {

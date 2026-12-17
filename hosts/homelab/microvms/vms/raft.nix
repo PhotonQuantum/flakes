@@ -58,9 +58,15 @@ let
   '';
 in
 {
+  # nspawn mirrors this into the container; with no host zone it deletes the
+  # container's /etc/localtime on every start.
+  time.timeZone = "America/Toronto";
+
   systemd.nspawn.${machine}.settings = {
     Exec = {
       Boot = true;
+      # Points the container's /etc/localtime at its own tzdata copy of the zone.
+      Timezone = "symlink";
       # The microVM is the isolation boundary so we don't need another one here.
       # A shared uid range keeps nested sandboxes (bwrap, rootless containers) simple.
       PrivateUsers = "no";

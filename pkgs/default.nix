@@ -20,10 +20,10 @@ in
       {
         name = "tailscale";
         repo = "github.com/damomurf/coredns-tailscale";
-        version = "v0.4.6";
+        version = "v0.4.7";
       }
     ];
-    vendorHash = "sha256-6J/aL/jCBbxg7Nn1owATUigdNuM/MrSdz2Ks3jUZSWA=";
+    vendorHash = "sha256-0z+qBjtGF1yCm/SWtSlz8GiTe3nH3eeAI2KF0UtLqUA=";
   };
   "tailscale-deploy-dns" = pkgs.callPackage ./tailscale-deploy-dns { };
   "tailscale-deploy-policy" = pkgs.callPackage ./tailscale-deploy-policy { };

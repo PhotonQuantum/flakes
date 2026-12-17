@@ -8,20 +8,20 @@
 {
   ani-rss = {
     pname = "ani-rss";
-    version = "v3.2.60";
+    version = "v4.0.6";
     src = fetchurl {
-      url = "https://github.com/wushuo894/ani-rss/releases/download/v3.2.60/ani-rss.jar";
+      url = "https://github.com/wushuo894/ani-rss/releases/download/v4.0.6/ani-rss.jar";
       name = "ani-rss.jar";
-      sha256 = "sha256-LVWKHOS6LyhrbpEG345XWtppUVxdzme9X8tHULeio1Q=";
+      sha256 = "sha256-SdxshFkbwN0iV1ESh6VI5ExxBdaMsgTYFy4A8mxmASA=";
     };
   };
   emby = {
     pname = "emby";
-    version = "4.10.2.0";
+    version = "4.10.3.0";
     src = fetchurl {
-      url = "https://github.com/MediaBrowser/Emby.Releases/releases/download/4.10.2.0/emby-server-deb_4.10.2.0_amd64.deb";
-      name = "emby-server-deb_4.10.2.0_amd64.deb";
-      sha256 = "sha256-gMhmb8b2FDVYwjXFeTIYmj8LP4mbRFGfxGId196hbjI=";
+      url = "https://github.com/MediaBrowser/Emby.Releases/releases/download/4.10.3.0/emby-server-deb_4.10.3.0_amd64.deb";
+      name = "emby-server-deb_4.10.3.0_amd64.deb";
+      sha256 = "sha256-ytYLU/apKkF0HJCtZEIASibg/wp61C3fnsD3iQRKvjE=";
     };
   };
   fish_abbreviation_tips = {
@@ -50,15 +50,15 @@
   };
   fish_autopairs = {
     pname = "fish_autopairs";
-    version = "4d1752ff5b39819ab58d7337c69220342e9de0e2";
+    version = "df53f480a38e3c481abe86b5112ab90067bea376";
     src = fetchFromGitHub {
       owner = "jorgebucaran";
       repo = "autopair.fish";
-      rev = "4d1752ff5b39819ab58d7337c69220342e9de0e2";
+      rev = "df53f480a38e3c481abe86b5112ab90067bea376";
       fetchSubmodules = false;
-      sha256 = "sha256-qt3t1iKRRNuiLWiVoiAYOu+9E7jsyECyIqZJ/oRIT1A=";
+      sha256 = "sha256-0AfTMlmwwkPzI6uOAhfrdo5tW1Ff3ClT5riZiFy3T6E=";
     };
-    date = "2022-07-04";
+    date = "2026-12-16";
   };
   fish_brew = {
     pname = "fish_brew";
@@ -146,13 +146,13 @@
   };
   ha_bambulab = {
     pname = "ha_bambulab";
-    version = "v2.4.0";
+    version = "v3.0.1";
     src = fetchFromGitHub {
       owner = "greghesp";
       repo = "ha-bambulab";
-      rev = "v2.4.0";
+      rev = "v3.0.1";
       fetchSubmodules = false;
-      sha256 = "sha256-en/2UJ19JJ7HRNHIft7QMN8cQVVJ3tFpmyTjnsZRD5I=";
+      sha256 = "sha256-A5nQd60CQbJJTzmWtxOKsdiooC9+U7m0FOYFhFK54ZM=";
     };
   };
   hermes_agent_image = {
@@ -181,12 +181,12 @@
   };
   hindsight_image = {
     pname = "hindsight_image";
-    version = "1.2.1";
+    version = "1.3.2";
     src = dockerTools.pullImage {
       imageName = "ghcr.io/vectorize-io/hindsight";
-      imageDigest = "sha256:d2bc230a714e933affd63753e181a0579328fdcbbc021800a76e0bc7b6e76b31";
-      sha256 = "sha256-q+/2PB1BeHl5O3u6S5Lf8gO0spDYiTnHk0nIuXnrnkI=";
-      finalImageTag = "1.2.1";
+      imageDigest = "sha256:ca6b4698ea4ce9f1df45cd539fa3f558939ac4a6e6917af0f4c5c0603ec94272";
+      sha256 = "sha256-jRLrC8d4qjZV6Y9OXuKTETu3CGMLBlnKOGcyyCAppTY=";
+      finalImageTag = "1.3.2";
       os = "linux";
       arch = "amd64";
       finalImageName = "ghcr.io/vectorize-io/hindsight";
@@ -194,12 +194,12 @@
   };
   home_assistant_image = {
     pname = "home_assistant_image";
-    version = "2026.11.1";
+    version = "2026.12.2";
     src = dockerTools.pullImage {
       imageName = "ghcr.io/home-assistant/home-assistant";
-      imageDigest = "sha256:6785d1eca68747a524c156faae1b139ed415c07357386ae6fe17291986e59e82";
-      sha256 = "sha256-icq0PuPs9TcBjJ9QYqe/Zi11Yhh+mLqSLp2g1QvEoes=";
-      finalImageTag = "2026.11.1";
+      imageDigest = "sha256:03c0f60f78b6957be16883a996aca11ba3b8bb9cdde4110e6f926a85cdcb2c6d";
+      sha256 = "sha256-mpbeP/qUBhTvmoU8mGeYqhwHYsegSTSXbBCy162iPHQ=";
+      finalImageTag = "2026.12.2";
       os = "linux";
       arch = "amd64";
       finalImageName = "ghcr.io/home-assistant/home-assistant";
@@ -207,12 +207,12 @@
   };
   matter_server_image = {
     pname = "matter_server_image";
-    version = "1.6.0";
+    version = "1.6.1";
     src = dockerTools.pullImage {
       imageName = "ghcr.io/matter-js/matterjs-server";
-      imageDigest = "sha256:9eb98c839d0b4b07f9230b96ad52de570f7f2a7c286c5992b4c04b6b26c08a3f";
-      sha256 = "sha256-wW3bG8caW0y8/rqZXMQPauMgvo7kpk8miOhJBCCTvQk=";
-      finalImageTag = "1.6.0";
+      imageDigest = "sha256:5591f9f65926ca4b13b34cfd9c9888cb9d9ee9f147fe0b04c8e025cbeeee0eb7";
+      sha256 = "sha256-x6V9194fR4tI5Zufb455XpR1RhQcDBtQhPTlp7xXVq4=";
+      finalImageTag = "1.6.1";
       os = "linux";
       arch = "amd64";
       finalImageName = "ghcr.io/matter-js/matterjs-server";
@@ -220,10 +220,10 @@
   };
   rift = {
     pname = "rift";
-    version = "0.9.0";
+    version = "0.9.1";
     src = fetchurl {
-      url = "https://github.com/acsandmann/rift/releases/download/v0.9.0/rift-app-universal-macos-0.9.0.tar.gz";
-      sha256 = "sha256-B8ldfU/k3gH8WuoS40Yh7G4LipcRyODWgM3aSrdIWHo=";
+      url = "https://github.com/acsandmann/rift/releases/download/v0.9.1/rift-app-universal-macos-0.9.1.tar.gz";
+      sha256 = "sha256-5az5i6lcjNu8WC/TyP7jQNprizAsgMrI1S71Xevt+qI=";
     };
   };
   riftlua = {
@@ -252,12 +252,12 @@
   };
   trek_image = {
     pname = "trek_image";
-    version = "5.1.4";
+    version = "5.3.0";
     src = dockerTools.pullImage {
       imageName = "mauriceboe/trek";
-      imageDigest = "sha256:991ff5aa53244b25d5a8ea40361dc286cfc8211638044eabe12b9926729db5cc";
-      sha256 = "sha256-gDonIxLiN7RRhpNeyiDYUJbQ/kjnXqDqb4+bykMQ/iM=";
-      finalImageTag = "5.1.4";
+      imageDigest = "sha256:f65ad939cf6edc8528b5648bd065e554b252fc23a0664494fb891ecddceccf7d";
+      sha256 = "sha256-qLxa/xIXHoHhgpFAL9kNw2k012WY4QuE+il+fERBe9A=";
+      finalImageTag = "5.3.0";
       os = "linux";
       arch = "amd64";
       finalImageName = "mauriceboe/trek";
@@ -278,15 +278,15 @@
   };
   vicinae_extensions = {
     pname = "vicinae_extensions";
-    version = "181904331f5289b53ee3443f98cfa5441d399f35";
+    version = "c27cc657ec6a16f24c8b202bfbd3d9c600fdf632";
     src = fetchFromGitHub {
       owner = "vicinaehq";
       repo = "extensions";
-      rev = "181904331f5289b53ee3443f98cfa5441d399f35";
+      rev = "c27cc657ec6a16f24c8b202bfbd3d9c600fdf632";
       fetchSubmodules = false;
-      sha256 = "sha256-UR269g8GwB5jywGcxqViVscjl8gtvRO9XjtCoGnUbSs=";
+      sha256 = "sha256-//dogaU02IhMXFgFOcyUfucN7O1zWzxvYGZbwUK7HjI=";
     };
-    date = "2026-11-04";
+    date = "2026-12-09";
   };
   yazi_flavors = {
     pname = "yazi_flavors";
@@ -302,15 +302,15 @@
   };
   zimfw_completion = {
     pname = "zimfw_completion";
-    version = "213d38b36475865445b0ea1a3f7779c881f132cd";
+    version = "dc87b401ecbbed8015ffbad82688fbbe25e1097f";
     src = fetchFromGitHub {
       owner = "zimfw";
       repo = "completion";
-      rev = "213d38b36475865445b0ea1a3f7779c881f132cd";
+      rev = "dc87b401ecbbed8015ffbad82688fbbe25e1097f";
       fetchSubmodules = false;
-      sha256 = "sha256-5Evq5UqAaaUUo3s6qmlrHbCfD2W56H5m1NkxP+S2gCs=";
+      sha256 = "sha256-lf3cnoCdpiNUmnRfUbM34Nylm1ct6ySi9vS6Ft4+G9s=";
     };
-    date = "2026-11-07";
+    date = "2026-12-04";
   };
   zimfw_git = {
     pname = "zimfw_git";
@@ -338,26 +338,26 @@
   };
   zimfw_utility = {
     pname = "zimfw_utility";
-    version = "c7ed9b9da79224d820661d9b4337429764784c69";
+    version = "bfd8bfcfd543c6d5568e5a045f85c9ca0c61db71";
     src = fetchFromGitHub {
       owner = "zimfw";
       repo = "utility";
-      rev = "c7ed9b9da79224d820661d9b4337429764784c69";
+      rev = "bfd8bfcfd543c6d5568e5a045f85c9ca0c61db71";
       fetchSubmodules = false;
-      sha256 = "sha256-n9uaqsKZb9F5Si9wiATr2LYFCLDNuEZbjozTvG6YwF4=";
+      sha256 = "sha256-bfMqy0npz41+eNye5e9Rl17Cyzx5W2Ke1PaOmPXgf4o=";
     };
-    date = "2026-11-07";
+    date = "2026-12-07";
   };
   zsh_completions = {
     pname = "zsh_completions";
-    version = "989b23277ab33e8d5e82df6aed936e846db9d8b8";
+    version = "496e684ffa1bc6bb7f89aada79943a40f10b2a00";
     src = fetchFromGitHub {
       owner = "zsh-users";
       repo = "zsh-completions";
-      rev = "989b23277ab33e8d5e82df6aed936e846db9d8b8";
+      rev = "496e684ffa1bc6bb7f89aada79943a40f10b2a00";
       fetchSubmodules = false;
-      sha256 = "sha256-H25tD8EAj7PRjGaUh8DDtMdSTRTAtzu4VS5Ka0ApCp0=";
+      sha256 = "sha256-A3Un7rG7bgui/RO+JLfeYudClXFvp/vI22lPWEk7GYU=";
     };
-    date = "2026-10-16";
+    date = "2026-12-14";
   };
 }

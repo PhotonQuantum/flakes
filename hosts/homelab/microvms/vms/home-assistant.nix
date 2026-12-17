@@ -10,6 +10,7 @@ let
   threadRadio = homelabSecrets.usbDevices.homeAssistantThreadRadio;
   dataDir = "/var/lib/home-assistant";
   configDir = "${dataDir}/config";
+  mediaDir = "${dataDir}/media";
   matterDir = "${dataDir}/matter-server";
   matterUser = "1000";
   matterGroup = "1000";
@@ -77,6 +78,8 @@ in
         privileged = true;
         volumes = [
           "${configDir}:/config"
+          # ha-bambulab >= 3 keeps its model cache and timelapses under /media
+          "${mediaDir}:/media"
           "${bambuLab}:/config/custom_components/bambu_lab:ro"
           "/etc/localtime:/etc/localtime:ro"
         ];
@@ -112,6 +115,7 @@ in
   systemd.tmpfiles.rules = [
     "d ${dataDir} 0750 root root - -"
     "d ${configDir} 0750 root root - -"
+    "d ${mediaDir} 0750 root root - -"
     "d ${dataDir}/docker 0710 root root - -"
     "d ${matterDir} 0750 ${matterUser} ${matterGroup} - -"
     "d ${matterDir}/credentials 0750 ${matterUser} ${matterGroup} - -"

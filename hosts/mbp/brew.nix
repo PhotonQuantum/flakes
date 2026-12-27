@@ -73,7 +73,7 @@ _: {
     "cheatsheet"
     "clashx-pro"
     "claude"
-    "claude-code"
+    "claude-code@latest"
     "codex-app"
     "deepl"
     "discord"

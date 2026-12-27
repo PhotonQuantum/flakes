@@ -27,6 +27,8 @@ in
 
   virtualisation.docker = {
     enable = true;
+    # No `--all`: jobs reuse the ~2 GiB base images, which are idle between runs.
+    autoPrune.enable = true;
     daemon.settings = {
       data-root = "/mnt/docker";
     };

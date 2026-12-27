@@ -50,7 +50,11 @@ in
     })
   ];
 
-  systemd.tmpfiles.rules = map (dir: "v ${dir} 0770 microvm kvm - -") volumeDirs;
+  systemd.tmpfiles.rules = map (dir: "v ${dir} 0770 microvm kvm - -") volumeDirs ++ [
+    # Each VM boot opens a new journal that is never archived, so journal-remote's
+    # own MaxUse vacuuming never removes any.
+    "e /var/log/journal/remote - - - m:30d"
+  ];
 
   services.udev.extraRules = ''
     SUBSYSTEM=="usb", ATTR{idVendor}=="${lib.removePrefix "0x" homeAssistantThreadRadio.vendorId}", ATTR{idProduct}=="${lib.removePrefix "0x" homeAssistantThreadRadio.productId}", GROUP="kvm", MODE="0660"

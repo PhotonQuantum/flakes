@@ -82,7 +82,7 @@ in
       beszel.agent.enable = true;
 
       dataVolume = {
-        sizeMiB = 65536;
+        sizeMiB = 16384;
         mountPoint = "/mnt";
         fsType = "ext4";
         label = "forgejo-data";
@@ -123,7 +123,7 @@ in
       beszel.agent.enable = true;
 
       dataVolume = {
-        sizeMiB = 65536;
+        sizeMiB = 32768;
         mountPoint = "/mnt";
         fsType = "ext4";
         label = "forgejo-r-data";
@@ -194,7 +194,7 @@ in
       beszel.agent.enable = true;
 
       dataVolume = {
-        sizeMiB = 32768;
+        sizeMiB = 8192;
         mountPoint = "/mnt";
         fsType = "ext4";
         label = "syncthing-data";
@@ -232,7 +232,7 @@ in
       beszel.agent.enable = true;
 
       dataVolume = {
-        sizeMiB = 32768;
+        sizeMiB = 8192;
         mountPoint = "/mnt";
         fsType = "ext4";
         label = "paperless-data";
@@ -288,7 +288,7 @@ in
       beszel.agent.enable = true;
 
       dataVolume = {
-        sizeMiB = 65536;
+        sizeMiB = 40960;
         mountPoint = "/var/lib/hermes";
         fsType = "ext4";
         label = "hermes-data";
@@ -351,7 +351,7 @@ in
       beszel.agent.enable = true;
 
       dataVolume = {
-        sizeMiB = 16384;
+        sizeMiB = 8192;
         mountPoint = "/srv/media";
         fsType = "ext4";
         label = "emby-data";

@@ -881,7 +881,11 @@ let
           LLMNR = false;
         };
       };
-      services.fstrim.enable = true;
+      # CI churn can leave ~45 GiB of freed blocks in a host image within a week.
+      services.fstrim = {
+        enable = true;
+        interval = "daily";
+      };
 
       boot.blacklistedKernelModules = [
         "esp4"
